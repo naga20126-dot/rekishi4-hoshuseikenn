@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iLife! 歴史解説ライブ：1980～90年代【大学受験対応版】</title>
+    <!-- Tailwind CSS CDNを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- フォント設定: Interと日本語フォントを優先 -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f7e6ff; /* 薄いパステルパープルの背景 */
+            min-height: 100vh;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* メンバー選択ボタンのSVGアニメーション */
+        #member-selectors div svg {
+            transition: transform 0.3s ease-in-out;
+        }
+        #member-selectors div.active svg {
+            transform: rotate(90deg);
+        }
+        .quiz-option {
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+        }
+        .quiz-option:not([disabled]):hover {
+            transform: scale(1.02);
+            background-color: #f3f4f6;
+        }
+        .quiz-option.correct-answer {
+            background-color: #d1fae5; /* 緑系 */
+            border-color: #34d399;
+            font-weight: 600;
+        }
+        .quiz-option.incorrect-answer {
+            background-color: #fee2e2; /* 赤系 */
+            border-color: #f87171;
+        }
+        /* 大学受験向けにテーブルの文字サイズを調整 */
+        .academic-table td, .academic-table th {
+            font-size: 0.875rem; /* text-sm */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- 全体コンテナ -->
+    <div class="max-w-6xl mx-auto">
+
+        <!-- ヘッダーとタイトル -->
+        <header class="text-center mb-10 bg-white p-6 rounded-2xl card-shadow border-b-4 border-purple-400">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-purple-600 mb-2">
+                🎓 iLife! で学ぶ！日本史B【近代史・現代史】
+            </h1>
+            <h2 class="text-xl md:text-2xl text-gray-700 font-semibold">
+                1980～90年代の激動ストーリー！受験対策用！
+            </h2>
+            <p class="mt-4 text-purple-500 text-lg font-bold">
+                用語・事件の正式名称と因果関係をしっかり確認しよう！
+            </p>
+        </header>
+
+        <!-- メンバー選択エリア (8人分) -->
+        <div id="member-selectors" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
+            
+            <!-- 1. 空詩かれん (青: 国際情勢) ボタン -->
+            <div id="selector-karen" onclick="toggleSection('karen')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-blue-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-blue-500 font-bold">国際情勢</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-blue-700">空詩かれん 💙</p>
+                </div>
+                <span class="text-3xl font-bold text-blue-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+
+            <!-- 2. 福丸うさ (黄: 経済・貿易) ボタン -->
+            <div id="selector-usa" onclick="toggleSection('usa')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-yellow-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-yellow-500 font-bold">経済・貿易</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-yellow-700">福丸うさ 💛</p>
+                </div>
+                <span class="text-3xl font-bold text-yellow-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+
+            <!-- 3. 心花りり (赤: 国内政治) ボタン -->
+            <div id="selector-riri" onclick="toggleSection('riri')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-red-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-red-500 font-bold">国内政治</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-red-700">心花りり ❤️</p>
+                </div>
+                <span class="text-3xl font-bold text-red-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+            
+            <!-- 4. あいす (白: 文化・社会) ボタン -->
+            <div id="selector-aisu" onclick="toggleSection('aisu')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-gray-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-bold">文化・社会</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-gray-700">あいす 🤍</p>
+                </div>
+                <span class="text-3xl font-bold text-gray-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+
+            <!-- 5. 純粋みき (紫: 科学・技術) ボタン -->
+            <div id="selector-miki" onclick="toggleSection('miki')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-purple-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-purple-500 font-bold">科学・技術</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-purple-700">純粋みき 💜</p>
+                </div>
+                <span class="text-3xl font-bold text-purple-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+
+            <!-- 6. 小熊まむ (橙: 災害・環境) ボタン -->
+            <div id="selector-mamu" onclick="toggleSection('mamu')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-orange-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-orange-500 font-bold">災害・環境</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-orange-700">小熊まむ 🧡</p>
+                </div>
+                <span class="text-3xl font-bold text-orange-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+            
+            <!-- 7. 若葉のあ (緑: 教育・青少年) ボタン -->
+            <div id="selector-noa" onclick="toggleSection('noa')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-green-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-green-500 font-bold">教育・青少年</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-green-700">若葉のあ 💚</p>
+                </div>
+                <span class="text-3xl font-bold text-green-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+
+             <!-- 8. 虹羽みに (水色: 交通・インフラ) ボタン -->
+            <div id="selector-mini" onclick="toggleSection('mini')" 
+                 class="bg-white p-4 md:p-6 rounded-xl card-shadow border-l-8 border-cyan-400 hover:scale-[1.01] transition duration-300 cursor-pointer flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-cyan-500 font-bold">交通・インフラ</p>
+                    <p class="text-xl md:text-2xl font-extrabold text-cyan-700">虹羽みに 💧</p>
+                </div>
+                <span class="text-3xl font-bold text-cyan-400 transform transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6 inline-block">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </span>
+            </div>
+        </div>
+
+        <!-- メンバー解説＆クイズ表示エリア -->
+        <main class="space-y-12">
+
+            <!-- 1. 空詩かれん (青: 国際情勢) コンテンツ -->
+            <section id="content-karen" class="hidden bg-blue-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-blue-400">
+                <h3 class="text-3xl font-bold text-blue-700 border-b pb-2 mb-4">
+                    🌍 空詩かれんの「国際情勢」解説 💙
+                </h3>
+                <p class="text-lg text-blue-500 italic mb-4 font-semibold">
+                    受験要点：冷戦終結と日本の国際貢献
+                </p>
+
+                <!-- かれんの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-blue-200 academic-table">
+                        <thead>
+                            <tr class="bg-blue-200 text-blue-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">かれんの要点解説（日本との関連含む）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-blue-100 hover:bg-blue-50">
+                                <td class="py-3 px-4 font-semibold text-blue-600">1980年代</td>
+                                <td class="py-3 px-4 text-gray-700">レーガン大統領の**新冷戦**政策と、ソ連の**ペレストロイカ**開始により、米ソ間の緊張が緩和し始める。</td>
+                                <td class="py-3 px-4 text-gray-600">ペレストロイカ、新冷戦</td>
+                            </tr>
+                            <tr class="border-b border-blue-100 hover:bg-blue-50">
+                                <td class="py-3 px-4 font-semibold text-blue-600">1989年</td>
+                                <td class="py-3 px-4 text-gray-700">ブッシュ大統領とゴルバチョフ書記長が**マルタ会談**で冷戦の終結を宣言。同年、東欧革命が広がり**ベルリンの壁が崩壊**。</td>
+                                <td class="py-3 px-4 text-gray-600">マルタ会談、ベルリンの壁崩壊</td>
+                            </tr>
+                            <tr class="border-b border-blue-100 hover:bg-blue-50">
+                                <td class="py-3 px-4 font-semibold text-blue-600">1991年</td>
+                                <td class="py-3 px-4 text-gray-700">**湾岸戦争**が発生。日本は多額の**130億ドル**を資金援助したが、人的貢献がなかったため国際的な評価を得られなかった。</td>
+                                <td class="py-3 px-4 text-gray-600">湾岸戦争、資金援助</td>
+                            </tr>
+                            <tr class="hover:bg-blue-50">
+                                <td class="py-3 px-4 font-semibold text-blue-600">1992年</td>
+                                <td class="py-3 px-4 text-gray-700">宮沢内閣のもとで**国際連合平和維持活動等に対する協力に関する法律（PKO協力法）**が制定。初のPKOとして**カンボジア**に自衛隊が派遣された。</td>
+                                <td class="py-3 px-4 text-gray-600">PKO協力法、カンボジアPKO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-karen"></div>
+            </section>
+
+            <!-- 2. 福丸うさ (黄: 経済・貿易) コンテンツ -->
+            <section id="content-usa" class="hidden bg-yellow-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-yellow-400">
+                <h3 class="text-3xl font-bold text-yellow-700 border-b pb-2 mb-4">
+                    💰 福丸うさの「経済・貿易」解説 💛
+                </h3>
+                <p class="text-lg text-yellow-500 italic mb-4 font-semibold">
+                    受験要点：円高と金融緩和、バブルの発生と崩壊
+                </p>
+
+                <!-- うさの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-yellow-200 academic-table">
+                        <thead>
+                            <tr class="bg-yellow-200 text-yellow-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">うさの要点解説（日本史B必須用語）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-yellow-100 hover:bg-yellow-50">
+                                <td class="py-3 px-4 font-semibold text-yellow-600">1980年代前半</td>
+                                <td class="py-3 px-4 text-gray-700">日本の対米輸出超過が続き、アメリカは財政赤字と貿易赤字の**双子の赤字**に苦しみ、日米**貿易摩擦**（自動車・半導体など）が深刻化。</td>
+                                <td class="py-3 px-4 text-gray-600">双子の赤字、貿易摩擦</td>
+                            </tr>
+                            <tr class="border-b border-yellow-100 hover:bg-yellow-50">
+                                <td class="py-3 px-4 font-semibold text-yellow-600">1985年</td>
+                                <td class="py-3 px-4 text-gray-700">G5（先進5カ国蔵相・中央銀行総裁会議）による**プラザ合意**が成立。意図的なドル安誘導策により、急激な**円高**が進行した。</td>
+                                <td class="py-3 px-4 text-gray-600">プラザ合意、急激な円高</td>
+                            </tr>
+                            <tr class="border-b border-yellow-100 hover:bg-yellow-50">
+                                <td class="py-3 px-4 font-semibold text-yellow-600">1986年～</td>
+                                <td class="py-3 px-4 text-gray-700">円高不況を避けるため、日本銀行が**公定歩合**を繰り返し引き下げた（**金融緩和**）。この過剰なマネーが株や不動産に流れ、**バブル景気**を招いた。</td>
+                                <td class="py-3 px-4 text-gray-600">金融緩和、バブル景気</td>
+                            </tr>
+                            <tr class="hover:bg-yellow-50">
+                                <td class="py-3 px-4 font-semibold text-yellow-600">1990年代</td>
+                                <td class="py-3 px-4 text-gray-700">バブル崩壊後、金融引き締め策への転換が遅れたことで不況が長期化。**不良債権問題**が深刻化し、**失われた10年**に突入した。</td>
+                                <td class="py-3 px-4 text-gray-600">不良債権問題、失われた10年</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-usa"></div>
+            </section>
+
+            <!-- 3. 心花りり (赤: 国内政治) コンテンツ -->
+            <section id="content-riri" class="hidden bg-red-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-red-400">
+                <h3 class="text-3xl font-bold text-red-700 border-b pb-2 mb-4">
+                    🇯🇵 心花りりの「国内政治」解説 ❤️
+                </h3>
+                <p class="text-lg text-red-500 italic mb-4 font-semibold">
+                    受験要点：政治不信と55年体制の崩壊
+                </p>
+
+                <!-- りりの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-red-200 academic-table">
+                        <thead>
+                            <tr class="bg-red-200 text-red-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">りりの要点解説（事件の連鎖と政権交代）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-red-100 hover:bg-red-50">
+                                <td class="py-3 px-4 font-semibold text-red-600">1988年～</td>
+                                <td class="py-3 px-4 text-gray-700">未公開株の譲渡をめぐる**リクルート事件**が発覚し、竹下登内閣が退陣。これが政治不信の決定打となり、自民党の腐敗が表面化した。</td>
+                                <td class="py-3 px-4 text-gray-600">リクルート事件、竹下内閣</td>
+                            </tr>
+                            <tr class="border-b border-red-100 hover:bg-red-50">
+                                <td class="py-3 px-4 font-semibold text-red-600">1989年</td>
+                                <td class="py-3 px-4 text-gray-700">竹下内閣が**消費税（3%）**を導入。リクルート事件後の短命内閣（宇野宗佑）を経て、海部俊樹内閣が発足。</td>
+                                <td class="py-3 px-4 text-gray-600">消費税導入、宇野宗佑</td>
+                            </tr>
+                            <tr class="border-b border-red-100 hover:bg-red-50">
+                                <td class="py-3 px-4 font-semibold text-red-600">1992年</td>
+                                <td class="py-3 px-4 text-gray-700">宮沢喜一内閣時代に**佐川急便事件**が発覚。政治改革の遅れに対する国民の不満が高まり、自民党内で分裂の動きが加速する。</td>
+                                <td class="py-3 px-4 text-gray-600">宮沢内閣、佐川急便事件</td>
+                            </tr>
+                            <tr class="hover:bg-red-50">
+                                <td class="py-3 px-4 font-semibold text-red-600">1993年</td>
+                                <td class="py-3 px-4 text-gray-700">自民党を離党した勢力が加わり、**細川護熙**を首班とする**非自民・非共産連立政権**が発足。これにより1955年から続いた**55年体制が崩壊**した。</td>
+                                <td class="py-3 px-4 text-gray-600">細川護熙、55年体制の崩壊</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-riri"></div>
+            </section>
+            
+            <!-- 4. あいす (白: 文化・社会) コンテンツ -->
+            <section id="content-aisu" class="hidden bg-gray-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-gray-400">
+                <h3 class="text-3xl font-bold text-gray-700 border-b pb-2 mb-4">
+                    🏢 あいすの「文化・社会」解説 🤍
+                </h3>
+                <p class="text-lg text-gray-500 italic mb-4 font-semibold">
+                    受験要点：雇用構造の変化と女性の社会進出
+                </p>
+
+                <!-- あいすの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-gray-200 academic-table">
+                        <thead>
+                            <tr class="bg-gray-200 text-gray-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">あいすの要点解説（社会構造の変化）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-semibold text-gray-600">1986年</td>
+                                <td class="py-3 px-4 text-gray-700">**男女雇用機会均等法**が施行され、女性の採用・昇進における差別が禁止された。女性の社会進出が本格化するきっかけとなった。</td>
+                                <td class="py-3 px-4 text-gray-600">男女雇用機会均等法</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-semibold text-gray-600">1990年代</td>
+                                <td class="py-3 px-4 text-gray-700">バブル崩壊後の**長期不況（失われた10年）**により、企業は**リストラ**や**終身雇用の見直し**を実施。**非正規雇用**の比率が増加した。</td>
+                                <td class="py-3 px-4 text-gray-600">リストラ、非正規雇用</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 font-semibold text-gray-600">1995年</td>
+                                <td class="py-3 px-4 text-gray-700">阪神・淡路大震災での学生や一般市民によるボランティア活動が評価され、この年が**ボランティア元年**と呼ばれるようになった。</td>
+                                <td class="py-3 px-4 text-gray-600">ボランティア元年</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-aisu"></div>
+            </section>
+
+            <!-- 5. 純粋みき (紫: 科学・技術) コンテンツ -->
+            <section id="content-miki" class="hidden bg-purple-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-purple-400">
+                <h3 class="text-3xl font-bold text-purple-700 border-b pb-2 mb-4">
+                    💻 純粋みきの「科学・技術」解説 💜
+                </h3>
+                <p class="text-lg text-purple-500 italic mb-4 font-semibold">
+                    受験要点：情報通信革命の始まり
+                </p>
+
+                <!-- みきの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-purple-200 academic-table">
+                        <thead>
+                            <tr class="bg-purple-200 text-purple-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">みきの要点解説（情報化社会の進展）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-purple-100 hover:bg-purple-50">
+                                <td class="py-3 px-4 font-semibold text-purple-600">1985年</td>
+                                <td class="py-3 px-4 text-gray-700">**電電公社**（日本電信電話公社）が民営化され**NTT**が発足。電気通信事業の自由化（**電気通信事業法**）により、通信インフラ整備が進んだ。</td>
+                                <td class="py-3 px-4 text-gray-600">NTT民営化、電気通信事業法</td>
+                            </tr>
+                            <tr class="border-b border-purple-100 hover:bg-purple-50">
+                                <td class="py-3 px-4 font-semibold text-purple-600">1990年代前半</td>
+                                <td class="py-3 px-4 text-gray-700">**インターネット**が企業や大学を通じて日本に導入され、情報通信インフラの基盤が作られた。</td>
+                                <td class="py-3 px-4 text-gray-600">インターネット</td>
+                            </tr>
+                            <tr class="hover:bg-purple-50">
+                                <td class="py-3 px-4 font-semibold text-purple-600">1995年</td>
+                                <td class="py-3 px-4 text-gray-700">**Windows 95**が発売され、個人がパソコンを容易に使えるようになり、一般家庭へのPC普及が爆発的に進んだ。</td>
+                                <td class="py-3 px-4 text-gray-600">Windows 95、PC普及</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-miki"></div>
+            </section>
+
+            <!-- 6. 小熊まむ (橙: 災害・環境) コンテンツ -->
+            <section id="content-mamu" class="hidden bg-orange-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-orange-400">
+                <h3 class="text-3xl font-bold text-orange-700 border-b pb-2 mb-4">
+                    🌎 小熊まむの「災害・環境」解説 🧡
+                </h3>
+                <p class="text-lg text-orange-500 italic mb-4 font-semibold">
+                    受験要点：都市型災害と地球環境問題
+                </p>
+
+                <!-- まむの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-orange-200 academic-table">
+                        <thead>
+                            <tr class="bg-orange-200 text-orange-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">まむの要点解説（防災・環境への意識変化）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-orange-100 hover:bg-orange-50">
+                                <td class="py-3 px-4 font-semibold text-orange-600">1992年</td>
+                                <td class="py-3 px-4 text-gray-700">ブラジル（リオデジャネイロ）で開催された**地球サミット（国連環境開発会議）**に日本も参加。環境と開発の両立が国際的な課題となった。</td>
+                                <td class="py-3 px-4 text-gray-600">地球サミット（UNCED）</td>
+                            </tr>
+                            <tr class="border-b border-orange-100 hover:bg-orange-50">
+                                <td class="py-3 px-4 font-semibold text-orange-600">1995年</td>
+                                <td class="py-3 px-4 text-gray-700">**阪神・淡路大震災**が発生。都市直下型地震の深刻さを露呈し、建物の耐震基準や防災体制が抜本的に見直される契機となった。</td>
+                                <td class="py-3 px-4 text-gray-600">阪神・淡路大震災</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50">
+                                <td class="py-3 px-4 font-semibold text-orange-600">1997年</td>
+                                <td class="py-3 px-4 text-gray-700">京都市で開催された**地球温暖化防止京都会議（COP3）**で、温室効果ガス削減の国際的な枠組みである**京都議定書**が採択された。</td>
+                                <td class="py-3 px-4 text-gray-600">京都議定書（COP3）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-mamu"></div>
+            </section>
+            
+            <!-- 7. 若葉のあ (緑: 教育・青少年) コンテンツ -->
+            <section id="content-noa" class="hidden bg-green-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-green-400">
+                <h3 class="text-3xl font-bold text-green-700 border-b pb-2 mb-4">
+                    🎓 若葉のあの「教育・青少年」解説 💚
+                </h3>
+                <p class="text-lg text-green-500 italic mb-4 font-semibold">
+                    受験要点：教育改革と少年犯罪の増加
+                </p>
+
+                <!-- のあの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-green-200 academic-table">
+                        <thead>
+                            <tr class="bg-green-200 text-green-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">のあの要点解説（教育制度の変遷）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-green-100 hover:bg-green-50">
+                                <td class="py-3 px-4 font-semibold text-green-600">1980年代</td>
+                                <td class="py-3 px-4 text-gray-700">管理教育への反発、受験競争の激化などから、**校内暴力**や**いじめ**が深刻化。教育問題が社会的に注目された。</td>
+                                <td class="py-3 px-4 text-gray-600">管理教育、いじめ問題</td>
+                            </tr>
+                            <tr class="border-b border-green-100 hover:bg-green-50">
+                                <td class="py-3 px-4 font-semibold text-green-600">1990年代～</td>
+                                <td class="py-3 px-4 text-gray-700">知識偏重の教育からの転換として、**ゆとり教育**が推進され、1992年から**学校週5日制**が段階的に導入された。**「生きる力」**の育成が目標とされた。</td>
+                                <td class="py-3 px-4 text-gray-600">ゆとり教育、学校週5日制</td>
+                            </tr>
+                            <tr class="hover:bg-green-50">
+                                <td class="py-3 px-4 font-semibold text-green-600">1997年</td>
+                                <td class="py-3 px-4 text-gray-700">**神戸連続児童殺傷事件**が発生。14歳の少年による残虐な事件は社会に大きな衝撃を与え、**少年法**のあり方について議論が高まった。</td>
+                                <td class="py-3 px-4 text-gray-600">神戸連続児童殺傷事件、少年法</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-noa"></div>
+            </section>
+            
+            <!-- 8. 虹羽みに (水色: 交通・インフラ) コンテンツ -->
+            <section id="content-mini" class="hidden bg-cyan-50 p-6 md:p-8 rounded-3xl card-shadow border-l-8 border-cyan-400">
+                <h3 class="text-3xl font-bold text-cyan-700 border-b pb-2 mb-4">
+                    🚄 虹羽みにの「交通・インフラ」解説 💧
+                </h3>
+                <p class="text-lg text-cyan-500 italic mb-4 font-semibold">
+                    受験要点：国営事業の民営化とインフラ整備
+                </p>
+
+                <!-- みにの解説表 (内容を大学受験向けに強化) -->
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full bg-white rounded-xl border border-cyan-200 academic-table">
+                        <thead>
+                            <tr class="bg-cyan-200 text-cyan-800 text-left">
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tl-xl w-1/5">年代</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm w-3/5">みにの要点解説（交通・インフラの変革）</th>
+                                <th class="py-3 px-4 font-bold uppercase text-sm rounded-tr-xl w-1/5">受験必須キーワード</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-cyan-100 hover:bg-cyan-50">
+                                <td class="py-3 px-4 font-semibold text-cyan-600">1987年</td>
+                                <td class="py-3 px-4 text-gray-700">巨額の赤字を抱えていた**日本国有鉄道（国鉄）**が、**分割・民営化**され、**JRグループ（7社）**として再出発。中曽根内閣の行政改革の一環。</td>
+                                <td class="py-3 px-4 text-gray-600">国鉄分割民営化、JRグループ</td>
+                            </tr>
+                            <tr class="border-b border-cyan-100 hover:bg-cyan-50">
+                                <td class="py-3 px-4 font-semibold text-cyan-600">1988年</td>
+                                <td class="py-3 px-4 text-gray-700">**青函トンネル**（本州と北海道）と**瀬戸大橋**（本州と四国）が開通。日本の国土の基幹インフラ整備が大きく進展した。</td>
+                                <td class="py-3 px-4 text-gray-600">青函トンネル、瀬戸大橋</td>
+                            </tr>
+                            <tr class="hover:bg-cyan-50">
+                                <td class="py-3 px-4 font-semibold text-cyan-600">1994年</td>
+                                <td class="py-3 px-4 text-gray-700">**関西国際空港**が開港。バブル期に計画された巨大プロジェクトの一つで、海上空港として注目された。</td>
+                                <td class="py-3 px-4 text-gray-600">関西国際空港</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- クイズエリア -->
+                <div id="quiz-mini"></div>
+            </section>
+
+        </main>
+
+        <!-- まとめセクション -->
+        <footer class="mt-12 text-center bg-white p-6 rounded-2xl card-shadow border-t-4 border-purple-400">
+            <h4 class="text-2xl font-bold text-purple-600 mb-3">🎤 まとめ：受験生のみんなへ！</h4>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                1980年代後半～90年代前半は、戦後日本の政治・経済・社会の体制（55年体制、終身雇用など）が大きく変化した「転換期」です！<br>
+                **バブル経済**と**円高**がセットで問われること、**政治不信**と**連立政権**による55年体制の崩壊の流れ、そして**阪神・淡路大震災**がもたらした教訓は、必ず押さえましょう！
+            </p>
+            <p class="text-2xl font-extrabold mt-4 text-purple-700">
+                この時代の「変化」をキーワードに、しっかり用語と因果関係を覚えよう！<br>
+                iLife!と一緒に志望校合格目指して頑張ろうね！**Let's iLife!** 💖✨
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // クイズデータ (8人分) - 大学受験レベルに強化
+        // ----------------------------------------------------
+        const quizzes = {
+            karen: { // 空詩かれん (青)
+                question: "1992年、日本の自衛隊が初めてPKO活動のために派遣された国はどこですか？また、この派遣を可能にした法律の正式名称は？",
+                options: ["国：カンボジア、法：PKO協力法", "国：東ティモール、法：国際平和協力法", "国：カンボジア、法：国際連合平和維持活動等に対する協力に関する法律", "国：ゴラン高原、法：国連平和維持活動法"],
+                correctIndex: 2,
+                explanation: "正解は「国：カンボジア、法：国際連合平和維持活動等に対する協力に関する法律」です。法律の正式名称まで問われることがあります。略称がPKO協力法です。"
+            },
+            usa: { // 福丸うさ (黄)
+                question: "1985年のプラザ合意後の円高不況を防ぐため、日本銀行が公定歩合を繰り返し引き下げた政策を何と呼びますか？これがバブル景気の遠因となりました。",
+                options: ["金融引締め", "財政出動", "金融緩和", "為替介入"],
+                correctIndex: 2,
+                explanation: "正解は金融緩和です。公定歩合の引き下げは金利を下げてお金を借りやすくし、経済を活性化させる金融緩和策であり、これが過剰投機（バブル）を招きました。"
+            },
+            riri: { // 心花りり (赤)
+                question: "1993年に細川護熙内閣が成立し、崩壊した1955年以来の自民党の長期政権体制を何と呼びますか？",
+                options: ["二大政党制", "護憲体制", "五五年体制", "保守二大政党制"],
+                correctIndex: 2,
+                explanation: "正解は五五年体制です（「55年体制」も可）。1955年の保守合同から続いた自民党の単独政権体制が、自民党の分裂と連立政権の成立で崩壊しました。"
+            },
+            aisu: { // あいす (白)
+                question: "バブル崩壊後の長期不況において、企業が人件費削減のために終身雇用の見直しとともに増やした雇用形態は何ですか？",
+                options: ["正社員", "専門職", "派遣社員・契約社員などの非正規雇用", "パートタイム労働者"],
+                correctIndex: 2,
+                explanation: "正解は非正規雇用です。この時代のリストラや終身雇用の見直しにより、非正規雇用の比率が大きく増加し、社会構造が変化しました。"
+            },
+            miki: { // 純粋みき (紫)
+                question: "1985年に電電公社が民営化されて誕生した通信会社はNTTですが、この民営化と同時に施行され、通信事業の自由化を促した法律は何ですか？",
+                options: ["放送法", "電気通信事業法", "独占禁止法", "情報通信基本法"],
+                correctIndex: 1,
+                explanation: "正解は電気通信事業法です。これにより通信事業への新規参入が容易になり、NTTが国内長距離電話の独占を崩すきっかけとなりました。"
+            },
+            mamu: { // 小熊まむ (橙)
+                question: "1997年に京都市で開催されたCOP3で採択された、先進国に温室効果ガス削減目標を義務付けた国際的な枠組みは何ですか？",
+                options: ["ラムサール条約", "京都議定書", "パリ協定", "モントリオール議定書"],
+                correctIndex: 1,
+                explanation: "正解は京都議定書です。京都会議（COP3）で採択され、日本が地球温暖化対策の国際的な枠組み作りに貢献したことが重要です。"
+            },
+            noa: { // 若葉のあ (緑)
+                question: "1997年に発生し、少年法改正議論に大きな影響を与えた、14歳の少年による残虐な事件の正式名称は何ですか？",
+                options: ["西鉄バスジャック事件", "地下鉄サリン事件", "神戸連続児童殺傷事件", "宅間守による事件"],
+                correctIndex: 2,
+                explanation: "正解は神戸連続児童殺傷事件です。この事件をきっかけに、少年犯罪に対する厳罰化の世論が高まり、少年法の改正議論が進みました。"
+            },
+            mini: { // 虹羽みに (水色)
+                question: "1987年の国鉄分割・民営化を推進した内閣はどれですか？",
+                options: ["竹下登内閣", "大平正芳内閣", "中曽根康弘内閣", "宮沢喜一内閣"],
+                correctIndex: 2,
+                explanation: "正解は中曽根康弘内閣です。中曽根内閣は「戦後政治の総決算」を掲げ、国鉄、電電公社、専売公社の三公社の民営化など、大規模な行政改革を推進しました。"
+            }
+        };
+
+        // ----------------------------------------------------
+        // 関数：セクションの切り替え (ID名を更新) - 変更なし
+        // ----------------------------------------------------
+        let currentOpenSectionId = null;
+
+        function toggleSection(memberId) {
+            const contentDiv = document.getElementById(`content-${memberId}`);
+            const selectorDiv = document.getElementById(`selector-${memberId}`);
+            
+            // 全てのセレクターとコンテンツをリセット
+            const allSelectors = document.querySelectorAll('#member-selectors > div');
+            const allContents = document.querySelectorAll('main section');
+
+            // クリックされたセクションが現在開いている場合
+            if (currentOpenSectionId === memberId) {
+                // 閉じる
+                contentDiv.classList.add('hidden');
+                selectorDiv.classList.remove('active');
+                currentOpenSectionId = null;
+                return;
+            }
+
+            // 他のセクションを閉じる
+            allContents.forEach(content => content.classList.add('hidden'));
+            allSelectors.forEach(selector => selector.classList.remove('active'));
+
+            // クリックされたセクションを開く
+            contentDiv.classList.remove('hidden');
+            selectorDiv.classList.add('active');
+            currentOpenSectionId = memberId;
+            
+            // クイズをレンダリング
+            renderQuiz(memberId);
+            
+            // スムーズにスクロール
+            contentDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ----------------------------------------------------
+        // 関数：クイズのレンダリング - 変更なし
+        // ----------------------------------------------------
+        function renderQuiz(memberId) {
+            const quizData = quizzes[memberId];
+            const quizContainer = document.getElementById(`quiz-${memberId}`);
+            
+            // クイズをリセット
+            quizContainer.innerHTML = '';
+            
+            let html = `
+                <div class="p-6 bg-white rounded-xl border-2 border-purple-300">
+                    <h4 class="text-xl font-bold mb-4 text-purple-600">🌟 受験対策クイズ！ ${memberId.toUpperCase()} パート 🌟</h4>
+                    
+                    <!-- 質問 -->
+                    <p class="text-lg font-semibold mb-4 text-gray-800">${quizData.question}</p>
+                    
+                    <!-- 選択肢 -->
+                    <div id="options-${memberId}" class="space-y-3 mb-6">`;
+
+            quizData.options.forEach((option, index) => {
+                html += `
+                    <button class="quiz-option w-full text-left p-3 rounded-lg bg-gray-100 border border-gray-300"
+                            onclick="checkAnswer('${memberId}', ${index})"
+                            data-index="${index}">
+                        ${index + 1}. ${option}
+                    </button>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <!-- 結果と解説 -->
+                    <div id="result-${memberId}" class="hidden p-4 rounded-lg">
+                        <p id="message-${memberId}" class="font-bold text-xl mb-2"></p>
+                        <p id="explanation-${memberId}" class="text-gray-700 text-base"></p>
+                    </div>
+                </div>
+            `;
+            
+            quizContainer.innerHTML = html;
+        }
+
+        // ----------------------------------------------------
+        // 関数：回答のチェック - 変更なし
+        // ----------------------------------------------------
+        function checkAnswer(memberId, selectedIndex) {
+            const quizData = quizzes[memberId];
+            const correctIndex = quizData.correctIndex;
+            const optionsDiv = document.getElementById(`options-${memberId}`);
+            const resultDiv = document.getElementById(`result-${memberId}`);
+            const messageP = document.getElementById(`message-${memberId}`);
+            const explanationP = document.getElementById(`explanation-${memberId}`);
+            
+            // すべてのボタンを無効化
+            optionsDiv.querySelectorAll('button').forEach(button => {
+                button.disabled = true;
+                button.classList.remove('bg-gray-100', 'hover:scale-[1.02]');
+                
+                // 正解に色を付ける
+                if (parseInt(button.getAttribute('data-index')) === correctIndex) {
+                    button.classList.add('correct-answer');
+                }
+            });
+
+            // 選択されたボタンに色を付ける (不正解の場合のみ赤くする)
+            const selectedButton = optionsDiv.querySelector(`[data-index="${selectedIndex}"]`);
+            
+            if (selectedIndex === correctIndex) {
+                // 正解
+                messageP.textContent = "🎉 大正解！パーフェクト！ 🎉";
+                resultDiv.classList.remove('bg-red-100');
+                resultDiv.classList.add('bg-green-100');
+                messageP.classList.add('text-green-700');
+            } else {
+                // 不正解
+                messageP.textContent = "😢 残念！もう一度確認してみよう！ 😢";
+                resultDiv.classList.remove('bg-green-100');
+                resultDiv.classList.add('bg-red-100');
+                messageP.classList.add('text-red-700');
+                selectedButton.classList.add('incorrect-answer');
+            }
+
+            // 結果と解説を表示
+            explanationP.textContent = quizData.explanation;
+            resultDiv.classList.remove('hidden');
+        }
+
+        // ページロード時の初期処理
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初期状態ではどのセクションも開かない
+        });
+    </script>
+
+</body>
+</html>
